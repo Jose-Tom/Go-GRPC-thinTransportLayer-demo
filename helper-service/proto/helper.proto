@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package helper;
+
+option go_package = "./proto";
+
+service HelperService {
+  rpc Process (Request) returns (Response);
+}
+
+message Request {
+  bytes payload = 1;
+  bytes securityContext = 2;
+  string methodName = 3;
+}
+
+message Response {
+  bytes payload = 1;
+  string error = 2;
+}
